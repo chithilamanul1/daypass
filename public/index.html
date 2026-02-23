@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chithila Transport - Airforce Pass</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function () {
+      function load(src, onload, onerror) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = onload || null;
+        s.onerror = onerror || null;
+        document.head.appendChild(s);
+      }
+      load(
+        'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+        null,
+        function () {
+          load('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
+        }
+      );
+      load(
+        'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+        null,
+        function () {
+          load('https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js');
+        }
+      );
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Chithila Transport Day Pass</h1>
+
+    <form id="passForm">
+      <div class="field">
+        <label for="driverName">Driver Full Name</label>
+        <input id="driverName" name="driverName" type="text" required>
+      </div>
+      <div class="field">
+        <label for="idCardNumber">ID Card Number</label>
+        <input id="idCardNumber" name="idCardNumber" type="text" required>
+      </div>
+      <div class="field">
+        <label for="vehicleNumber">Vehicle Number</label>
+        <input id="vehicleNumber" name="vehicleNumber" type="text" required>
+      </div>
+      <div class="field">
+        <label for="driverPhone">Driver Phone (optional)</label>
+        <input id="driverPhone" name="driverPhone" type="tel" placeholder="">
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" required>
+      </div>
+
+      <div class="field full-width">
+        <label for="pasteData">Paste Data (e.g., Pp 8993,870920326v, bmdk bandara,0776562266)</label>
+        <textarea id="pasteData" name="pasteData" rows="3"></textarea>
+        <button type="button" id="parseBtn" class="secondary-btn">Parse Data</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="previewBtn">Preview PDF</button>
+        <button type="button" id="downloadBtn">Download PDF</button>
+        <button type="button" id="sendBtn">Send Email</button>
+      </div>
+      <div id="status" class="status"></div>
+    </form>
+
+    <div class="preview">
+      <h2>PDF Preview</h2>
+      <a id="openPdfLink" href="#" target="_blank" rel="noopener" hidden>Open PDF in new tab</a>
+      <iframe id="pdfFrame" title="PDF Preview"></iframe>
+    </div>
+  </div>
+
+  <div id="pdf-export-container"
+    style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; overflow: hidden;">
+    <div id="letterhead-template" class="letterhead-template">
+      <div class="lh-header">
+        <img src="/logo.png" alt="Chithila Transport Logo" class="lh-logo" id="lh-logo-img">
+        <div class="lh-header-text">
+          <h1 class="lh-title">CHITHILA TRANSPORT SERVICE</h1>
+          <p class="lh-address">No. 20 / A, Amuna Rd, Seeduwa.</p>
+          <p class="lh-contact">Telephone: 077 5220563 | 077 4139621 | 011 2254016</p>
+          <p class="lh-email">chithilatransport01@gmail.com | laxamangunsekara05@gmail.com</p>
+        </div>
+      </div>
+      <hr class="lh-divider">
+      <div class="lh-body">
+        <div class="lh-date-row">
+          <span id="lh-date"></span>
+        </div>
+        <div class="lh-recipient">
+          <p>Commanding Officer,</p>
+          <p>Sri Lanka Air Force,</p>
+          <p>Bandaranayake International Air Port,</p>
+          <p>Katunayake.</p>
+        </div>
+        <p class="lh-salutation">Dear sir,</p>
+        <h2 class="lh-subject">REQUEST FOR CARGO VILLAGE VEHICLE AND DRIVER ONE DAY PERMISSION APPROVAL</h2>
+        <div class="lh-details">
+          <div class="lh-row"><span class="lh-label">Driver Name</span><span class="lh-colon">:</span><span
+              class="lh-value" id="lh-driver-name"></span></div>
+          <div class="lh-row"><span class="lh-label">Driver I.D.</span><span class="lh-colon">:</span><span
+              class="lh-value" id="lh-driver-id"></span></div>
+          <div class="lh-row"><span class="lh-label">Vehicle No.</span><span class="lh-colon">:</span><span
+              class="lh-value" id="lh-vehicle-no"></span></div>
+          <div class="lh-row"><span class="lh-label">Driver Phone</span><span class="lh-colon">:</span><span
+              class="lh-value" id="lh-driver-phone"></span></div>
+          <div class="lh-row"><span class="lh-label">Shipment Date</span><span class="lh-colon">:</span><span
+              class="lh-value" id="lh-shipment-date"></span></div>
+        </div>
+        <p class="lh-closing">Thank you</p>
+        <p class="lh-best-regards">Best regards,</p>
+        <div class="lh-signature-container">
+          <img src="/signature.png" alt="Signature" class="lh-signature" id="lh-signature-img">
+          <p class="lh-signature-text">Signature</p>
+        </div>
+      </div>
+      <div class="lh-footer">
+        <p>Generated by Chithila Transport</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+
+</html>
